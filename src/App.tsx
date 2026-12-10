@@ -31,7 +31,7 @@ export default function App() {
         index: next,
         run: previous.run + 1,
         transition: duration,
-        lead: withAutoplay ? duration : 0,
+        lead: withAutoplay ? duration : Math.round(duration * 0.45),
       };
     });
   }
@@ -153,7 +153,7 @@ export default function App() {
         style={{ "--transition": `${transition}ms`, "--lead": `${lead}ms` } as CSSProperties}
       >
         <div className="grid-overlay" aria-hidden="true" />
-        <SharedWorld index={index} duration={transition} />
+        <SharedWorld index={index} duration={transition} run={run} />
         {!cover && (
           <div className="slide-header">
             <Brand />

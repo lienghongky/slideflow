@@ -17,16 +17,13 @@ const pad = (value: number) => String(value).padStart(2, "0");
 function Opening() {
   return (
     <div className="r-opening">
-      <div className="r-opening-intro reveal" style={cue(3100, 700)}>
-        <span className="technical">SUNCOM · R&amp;D Department</span>
-        <p>Annual individual report</p>
-      </div>
-      <h1 className="r-opening-title reveal" style={cue(3800, 750)}>
-        {reportTitle}
-      </h1>
-      <div className="r-opening-bottom reveal" style={cue(4600, 650)}>
-        <span>{position}</span>
+      <div className="r-opening-intro">
         <Brand />
+        <h1 className="r-opening-title">{reportTitle}</h1>
+      </div>
+      <div className="r-opening-bottom">
+        <strong>{department}</strong>
+        <span>{position}</span>
       </div>
     </div>
   );

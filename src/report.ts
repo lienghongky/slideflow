@@ -3,7 +3,7 @@ export const position = "Senior Researcher / Chief Researcher";
 export const department = "R&D Department";
 
 export const slides = [
-  { section: "Opening", title: reportTitle, hold: 6500, transition: 1400 },
+  { section: "Opening", title: reportTitle, hold: 7800, transition: 1700 },
   { section: "1 · Basic Information", title: "My role and responsibilities", hold: 8000, transition: 1400 },
   { section: "2 · Key Achievements in 2026", title: "Next-generation EM system", hold: 7000, transition: 1500 },
   { section: "2 · Key Achievements in 2026", title: "Legacy system maintenance", hold: 7000, transition: 1400 },

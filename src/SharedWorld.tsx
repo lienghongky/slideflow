@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { PlatformArt, vesselUrl } from "./DeckArt";
+import YearCounter from "./YearCounter";
 
 type Point = readonly [number, number];
 type Route = readonly Point[];
@@ -17,7 +18,7 @@ const line = (y: number): Route => [
 const wire = (a: Route, b = a, c = a, split = 0): Wire => ({ a, b, c, split });
 
 const routes = [
-  wire(line(281)),
+  wire([[435, 274], [470, 274], [510, 302], [551, 302], [589, 273], [640, 273]]),
   wire(
     [
       [0, 281],
@@ -341,29 +342,39 @@ function Signals({ index, duration }: { index: number; duration: number }) {
   );
 }
 
-const vesselPositions: Partial<Record<number, [number, number, number, number, number]>> = {
-  1: [50, 50, 12, 0, 0],
-  2: [72, 58, 48, 0.94, 0],
-  3: [78, 56, 44, 0.5, 8],
-  4: [78, 60, 31, 0.25, -4],
-  5: [82, 55, 18, 0.12, -7],
-  6: [78, 57, 15, 0.1, -6],
-  7: [74, 60, 19, 0.95, -5],
-  8: [81, 68, 14, 0.5, -5],
-  9: [82, 70, 8, 0.12, -5],
-  10: [72, 75, 8, 0, 0],
-};
+type VesselPose = readonly [x: number, y: number, width: number, opacity: number, pitch: number, yaw: number, roll: number, depth: number];
+
+const vesselPositions: readonly VesselPose[] = [
+  [74, 55, 50, 1, 0, 0, 0, 0],
+  [91, 20, 13, 0.78, 14, -19, -5, -3],
+  [77, 58, 44, 1, 4, -9, -2, 3],
+  [78, 55, 41, 0.79, 17, 19, 5, 1],
+  [89, 17.5, 14, 0.78, -8, -18, -3, -1],
+  [91, 18, 13, 0.67, 14, 13, 5, -3],
+  [89, 19, 14, 0.78, -10, -13, 1, 1],
+  [75, 58, 28, 1, 9, -12, -4, 3],
+  [88, 19, 14, 0.77, 12, 14, 2, -2],
+  [92, 18, 12, 0.68, -11, -18, -3, 1],
+  [86, 17.5, 13, 0.65, 14, 13, 3, -2],
+  [83, 18, 13, 0.67, -8, -10, 1, 1],
+  [76, 41, 28, 0, 23, -28, -8, -6],
+];
+
+const dioramaUrl = `${import.meta.env.BASE_URL}em-vessel-diorama.webp`;
 
 function Vessel({ index }: { index: number }) {
-  const [x, y, width, opacity, angle] = vesselPositions[index] ?? [50, 50, 10, 0, 0];
+  const [x, y, width, opacity, pitch, yaw, roll, depth] = vesselPositions[index];
   return (
     <div
       className="shared-vessel"
-      style={{ left: `${x}%`, top: `${y}%`, width: `${width}%`, opacity, rotate: `${angle}deg` }}
+      style={{
+        left: `${x}%`, top: `${y}%`, width: `${width}%`, opacity,
+        "--pitch": `${pitch}deg`, "--yaw": `${yaw}deg`, "--roll": `${roll}deg`, "--depth": `${depth}cqw`,
+      } as CSSProperties}
       data-object="!!Fishing-vessel"
       aria-hidden="true"
     >
-      <img src={vesselUrl} alt="" />
+      <img src={dioramaUrl} alt="" fetchPriority="high" />
     </div>
   );
 }
@@ -487,44 +498,29 @@ function SharedNodes({ index }: { index: number }) {
   );
 }
 
-type PanelPosition = readonly [
-  left: number,
-  top: number,
-  width: number,
-  height: number,
-  opacity?: number,
+type PanelPosition = readonly [left: number, top: number, width: number, height: number, opacity?: number];
+
+const identityPanels: PanelPosition[] = Array.from({ length: 4 }, (_, slot) => [3.8 + slot * 23.3, 30, 22.5, 16.36]);
+const heroPanels: PanelPosition[] = [[3.8, 30, 53.6, 55.2]];
+const twoPanels: PanelPosition[] = [[3.8, 30, 45.5, 60], [50.7, 30, 45.5, 60]];
+const fourPanels: PanelPosition[] = [
+  [3.8, 30, 45.65, 29.02], [50.55, 30, 45.65, 29.02],
+  [3.8, 60.98, 45.65, 29.02], [50.55, 60.98, 45.65, 29.02],
 ];
-const panelPositions: Partial<
-  Record<number, readonly [PanelPosition, PanelPosition, PanelPosition]>
-> = {
-  4: [
-    [4.8, 36.5, 9.6, 4, 0.4],
-    [39.5, 32.4, 12, 4, 0.4],
-    [39.6, 69.3, 11, 4, 0.4],
-  ],
-  5: [
-    [3.8, 30, 30.6, 29.4],
-    [36.25, 30, 27.5, 29.4],
-    [65.6, 30, 30.6, 29.4],
-  ],
-  6: [
-    [11, 37, 13, 20, 0],
-    [66.8, 30, 29.4, 60],
-    [3.8, 30, 60.25, 60],
-  ],
-  7: [
-    [49, 80.5, 2, 1, 0],
-    [53.25, 33.2, 42.95, 35.5],
-    [3.8, 33.2, 42.95, 35.5],
-  ],
-};
+const panelPositions: readonly PanelPosition[][] = [
+  [], identityPanels, heroPanels, heroPanels, twoPanels, fourPanels, fourPanels, [],
+  twoPanels, twoPanels, twoPanels, twoPanels, [],
+];
 
 function SharedPanels({ index }: { index: number }) {
   const panels = panelPositions[index];
   return (
     <div className="shared-panels" aria-hidden="true">
-      {[0, 1, 2].map((i) => {
-        const [left, top, width, height, opacity = 1] = panels?.[i] ?? [50, 78, 1, 1, 0];
+      {[0, 1, 2, 3].map((i) => {
+        const panel = panels[i];
+        const [x, y] = vesselPositions[index];
+        const [left, top, width, height, opacity = 1] = panel ?? [x - 6 + i * 2, y + 5, 6, 7, 0];
+        const tilt = panel ? (index % 2 === 0 ? 1.2 : -1.2) : 35;
         return (
           <i
             key={i}
@@ -535,7 +531,9 @@ function SharedPanels({ index }: { index: number }) {
               width: `${width}%`,
               height: `${height}%`,
               opacity,
-            }}
+              "--pitch": `${tilt}deg`,
+              "--yaw": `${(i % 2 === 0 ? 1 : -1) * tilt}deg`,
+            } as CSSProperties}
           />
         );
       })}
@@ -543,23 +541,22 @@ function SharedPanels({ index }: { index: number }) {
   );
 }
 
-export default function SharedWorld({ index, duration }: { index: number; duration: number }) {
+export default function SharedWorld({ index, duration, run }: { index: number; duration: number; run: number }) {
+  const [x, y] = vesselPositions[index];
   return (
     <div className="shared-world" aria-hidden="true">
-      <div className="shared-year" data-object="!!Report-year">
-        <span>{index >= 7 ? "2027" : "2026"}</span>
-      </div>
+      <div className="stage-light" style={{ left: `${x}%`, top: `${Math.max(5, y - 35)}%` }} />
       <Fleet index={index} />
+      <Signals index={index} duration={duration} />
+      <SharedNodes index={index} />
+      <SharedPanels index={index} />
       <Vessel index={index} />
+      <YearCounter index={index} duration={duration} run={run} />
       <div className="shared-platform" data-object="!!Software-platform">
         <div className="platform-frame">
           <PlatformArt expanded={index === 12} />
         </div>
       </div>
-      <Signals index={index} duration={duration} />
-      <SharedNodes index={index} />
-      <SharedPanels index={index} />
-      <i className="opening-pulse" />
     </div>
   );
 }
