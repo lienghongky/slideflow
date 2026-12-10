@@ -1,192 +1,145 @@
-export const role = "Senior Researcher / Chief Researcher";
+export const reportTitle = "2026 Year-End Work Report";
+export const position = "Senior Researcher / Chief Researcher";
+export const department = "R&D Department";
 
 export const slides = [
-  { section: "Opening", title: "2026 Year-End Performance Report", hold: 6500, transition: 1400 },
-  {
-    section: "My role & responsibilities",
-    title: "EM system software development",
-    hold: 5500,
-    transition: 1500,
-  },
-  {
-    section: "Main project",
-    title: "A new Electronic Monitoring system",
-    hold: 6800,
-    transition: 1500,
-  },
-  {
-    section: "Development journey",
-    title: "Three development phases",
-    hold: 5300,
-    transition: 1300,
-  },
-  {
-    section: "Phase 01 · March–September",
-    title: "Initial development",
-    hold: 6000,
-    transition: 1400,
-  },
-  {
-    section: "Phase 02 · Post-SAFES",
-    title: "Evaluation & improvement",
-    hold: 5500,
-    transition: 1500,
-  },
-  { section: "Phase 03", title: "Certification & validation", hold: 6000, transition: 1500 },
-  {
-    section: "2026 achievements",
-    title: "Individual & team achievements",
-    hold: 5400,
-    transition: 1500,
-  },
-  {
-    section: "2027 main objective",
-    title: "Full fleet transition to the new EM system",
-    hold: 5600,
-    transition: 1500,
-  },
-  { section: "2027 deployment", title: "Implementation roadmap", hold: 8000, transition: 1500 },
-  {
-    section: "Beyond project delivery",
-    title: "Stretch goals & personal direction",
-    hold: 5600,
-    transition: 1500,
-  },
-  {
-    section: "Building a stronger product organization",
-    title: "Suggestions & recommendations",
-    hold: 8000,
-    transition: 1600,
-  },
-  { section: "Closing", title: "Long-term direction", hold: 10000, transition: 1500 },
+  "Cover",
+  "1. Basic Information",
+  "2. Key Achievements in 2026",
+  "3. Challenges and Improvement Measures",
+  "3. Outstanding Items and Improvement Plans",
+  "4. 2027 Work Plan",
+  "5. Recommendations and Cooperation Requests",
 ] as const;
 
 export const responsibilities = [
-  ["Software development", "Develop and implement core EM software."],
-  ["Company R&D", "Participate in broader company research and development."],
-  [
-    "Technical & product development",
-    "Contribute to technical work, system integration and product development.",
-  ],
-] as const;
-
-export const products = [
-  ["EM / EMR", "Onboard vessel system", "Recording, detection and data collection."],
-  ["REM", "Shore-based monitoring", "Remotely monitor the status of onboard devices."],
-  ["EMP", "Data platform", "Ingest, process and manage data, and generate reports."],
-] as const;
-
-export const development = [
-  [
-    "Initial development",
-    "March–September",
-    "Software development, system integration and the SAFES demonstration.",
-  ],
-  [
-    "Evaluation & improvement",
-    "Post-SAFES",
-    "Feedback analysis, benchmarking and system enhancements.",
-  ],
-  [
-    "Certification & validation",
-    "Expected December 2026",
-    "External testing, documentation and NET submission.",
-  ],
-] as const;
-
-export const initialWork = [
-  "Primary software development.",
-  "Core functionality implementation.",
-  "System integration.",
-  "SAFES conference preparation and demonstration.",
-];
-
-export const improvements = [
-  ["Feedback analysis", "Analyze conference feedback."],
-  ["Benchmarking", "Compare with other EM systems."],
-  ["Gap identification", "Identify improvement opportunities."],
-  ["System enhancement", "Develop improvements and additional features."],
-] as const;
-
-export const validation = [
-  ["Specification", "Align system features with NET certification specifications."],
-  ["Test preparation", "Prepare individual feature tests."],
-  ["KOTCA testing", "Collaborate with KOTCA on external testing and benchmarking."],
-  ["Documentation", "Document external test results."],
-  ["NET submission", "Submit test results to NET."],
-] as const;
-
-export const contributions = [
-  "Served as the primary software developer for the EM system.",
-  "Implemented core functionality.",
-  "Integrated software and resolved technical issues.",
-  "Improved the system and validated its behavior.",
-  "Provided technical support for certification preparation.",
+  "Primary responsibility for Electronic Monitoring (EM) system software development.",
+  "Software architecture, core functionality and system integration.",
+  "Maintenance and improvement of existing EM systems.",
+  "AI technology development and technical problem-solving.",
+  "Participation in company R&D and new product development.",
 ];
 
 export const achievements = [
-  "Developed and demonstrated the system.",
-  "Conducted external testing and evaluation.",
-  "Coordinated certification preparation.",
-  "Completed certification requirements.",
+  {
+    category: "New Assignment",
+    task: "Next-Generation EM System Development",
+    result:
+      "Developed core software functionality, established system architecture and integrated software/hardware components. Prepared the new EM system for SAFES demonstration.",
+  },
+  {
+    category: "Ongoing",
+    task: "Legacy EM System Maintenance & Analysis",
+    result:
+      "Maintained existing EM software, addressed operational issues, analyzed system architecture and identified technical limitations and improvement opportunities.",
+  },
+  {
+    category: "New / Ongoing",
+    task: "System Evaluation & Improvement",
+    result:
+      "Analyzed external feedback, conducted system benchmarking, identified performance gaps and implemented system enhancements and additional features.",
+  },
+  {
+    category: "New / Ongoing",
+    task: "NET Certification Preparation",
+    result:
+      "Aligned system specifications with NET requirements, prepared feature-level testing, supported external evaluation with KOTCA and prepared technical documentation.",
+  },
 ];
 
-export const vesselTesting = [
-  "Deploy on selected vessels.",
-  "Validate installation procedures.",
-  "Evaluate reliability in real-world operation.",
-  "Identify hardware and software compatibility issues.",
-  "Collect operational feedback.",
-  "Improve system stability.",
+export const challenges = [
+  {
+    issue: "Legacy system limitations and ongoing maintenance requirements.",
+    response:
+      "Maintained operational continuity while analyzing existing architecture, workflows and technical weaknesses.",
+  },
+  {
+    issue: "Identifying appropriate improvements for the new EM system.",
+    response:
+      "Used demonstration feedback and benchmarking to identify gaps and prioritize system enhancements.",
+  },
+  {
+    issue: "Aligning software functionality with certification requirements.",
+    response:
+      "Improved specification alignment, feature-level testing, external evaluation and technical documentation.",
+  },
+  {
+    issue: "Ensuring production readiness and real-world compatibility.",
+    response:
+      "Planned real-vessel validation, hardware/software compatibility testing and operational reliability improvements.",
+  },
 ];
 
-export const fleetDeployment = [
-  "Gradually replace legacy systems.",
-  "Expand deployment across the fleet.",
-  "Target complete replacement across approximately 200 vessels.",
-  "Monitor deployment and operational performance.",
+export const outstanding = [
+  {
+    item: "NET certification outcome",
+    action: "Follow up on certification results and address any remaining technical requirements.",
+  },
+  {
+    item: "Real-vessel validation",
+    action: "Deploy on selected vessels and verify real-world operational reliability.",
+  },
+  {
+    item: "Hardware/software compatibility",
+    action: "Validate installation procedures and resolve compatibility issues.",
+  },
+  {
+    item: "Fleet-wide transition readiness",
+    action: "Establish phased deployment procedures and improve overall system stability.",
+  },
 ];
 
-export const stretchGoals = [
-  "Secure at least one international client.",
-  "Achieve an international pilot deployment or commercial adoption.",
-  "Expand deployment beyond the existing fleet.",
+export const workPlan = [
+  {
+    category: "Planned – First 3 Months",
+    activity: "Real-Vessel Transition Testing",
+    plan: "Deploy on selected vessels, validate installation procedures, evaluate operational reliability, identify compatibility issues and improve system stability.",
+  },
+  {
+    category: "Planned – Following 6 Months",
+    activity: "Fleet-Wide Deployment",
+    plan: "Gradually replace legacy EM systems and target complete transition across approximately 200 existing vessels.",
+  },
+  {
+    category: "Planned – Stretch Goal",
+    activity: "International Market Expansion",
+    plan: "Pursue at least one international client and achieve an international pilot deployment or commercial adoption.",
+  },
+  {
+    category: "Ongoing",
+    activity: "Technical Ownership & Product Development",
+    plan: "Take greater ownership of technical direction, contribute to product decisions and develop reusable software capabilities.",
+  },
 ];
 
-export const personalGoals = [
-  ["Technical ownership", "Take greater ownership of technical direction."],
-  ["Product decisions", "Help decide which features to build and prioritize."],
-  ["Business alignment", "Connect technical development with business objectives."],
-  ["Research & strategy", "Contribute to research and product strategy."],
-  [
-    "Technical leadership",
-    "Strengthen independent decision-making and contribute beyond software implementation.",
-  ],
-] as const;
-
-export const companyVision = [
-  "Build a shared understanding of the company vision across teams.",
-  "Help employees see how their work supports company objectives.",
-  "Encourage independent thinking and decision-making.",
-  "Align daily development work with long-term company goals.",
+export const recommendations = [
+  {
+    title: "Clear Strategic Direction",
+    points: [
+      "Establish a clear understanding of the company's long-term vision and strategic priorities.",
+      "Help employees understand how individual assignments contribute to larger company objectives.",
+    ],
+  },
+  {
+    title: "Greater Technical Ownership",
+    points: [
+      "Encourage independent technical thinking and decision-making.",
+      "Allow developers to participate more actively in technical direction, feature prioritization and product decisions.",
+    ],
+  },
+  {
+    title: "Cross-Functional Collaboration",
+    points: [
+      "Strengthen coordination between software, hardware and other relevant departments.",
+      "Support efficient real-vessel testing, system integration and deployment preparation.",
+    ],
+  },
+  {
+    title: "Software-Centric Product Strategy",
+    points: [
+      "Maintain existing integrated hardware and software products.",
+      "Explore opportunities for independent software licensing with compatible third-party hardware.",
+      "Develop reusable software platforms that can support future smart-device products.",
+    ],
+  },
 ];
-
-export const softwareBenefits = [
-  "Flexible hardware configurations",
-  "Expanded customer reach",
-  "Software licensing opportunities",
-  "Improved scalability and reusability",
-  "Reusable platforms for future smart devices",
-];
-
-export const longTerm = [
-  "Develop reusable software platforms.",
-  "Expand product capabilities beyond individual projects.",
-  "Support a scalable product development and production ecosystem.",
-];
-
-export const closingMilestones = [
-  ["2026", "Develop and certify the EM system."],
-  ["2027", "Deploy into production and achieve full fleet transition."],
-  ["Long-term", "Build scalable software platforms and advance SUNCOM’s smart-device vision."],
-] as const;
