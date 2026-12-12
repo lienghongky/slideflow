@@ -317,10 +317,54 @@
 }
 .em-product {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 67cqw;
+  transform: translate3d(var(--em-x), var(--em-y), 0) translate(-50%, -50%)
+    rotate(var(--em-tilt)) scale(var(--em-scale));
+  transition:
+    transform var(--transition) var(--ease-morph),
+    opacity min(var(--transition), 600ms) ease-out;
+}
+.em-product-art {
   display: block;
   width: 100%;
-  height: 100%;
+  overflow: visible;
+  font-family: var(--mono);
+}
+.em-art-cards {
+  transform: translateY(var(--em-lift));
+  transition: transform var(--transition) var(--ease-morph);
+}
+.em-art-signal {
+  opacity: 0.6;
+}
+[data-scene="em"] .em-art-signal {
+  animation: em-reveal-stroke 720ms 100ms var(--ease-out) both;
+}
+[data-scene="em"] .em-art-line {
+  animation: em-reveal-stroke 1150ms 580ms var(--ease-morph) both;
+}
+[data-scene="em"] .em-screen-line {
+  animation-delay: 900ms;
+}
+[data-scene="em"] .em-art-fill {
+  animation: em-reveal-fill 950ms 1460ms ease-out both;
+}
+[data-scene="em"] .em-art-float {
+  animation: em-reveal-cards 920ms 1840ms var(--ease-out) both;
+}
+@keyframes em-reveal-stroke {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes em-reveal-fill {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes em-reveal-cards {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 [data-scene="em"] .signals,
 [data-scene="em"] .shared-nodes {

@@ -556,7 +556,7 @@ export default function SharedWorld({ index, scene, duration, run }: { index: nu
       <SharedPanels index={worldIndex} />
       <Vessel index={intro ? 1 : worldIndex} />
       <YearCounter index={intro ? 1 : worldIndex} duration={duration} run={run} />
-      <EmProduct scene={scene} duration={duration} run={run} />
+      <EmProduct scene={scene} run={run} />
     </div>
   );
 }
