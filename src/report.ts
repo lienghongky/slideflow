@@ -3,20 +3,23 @@ export const position = "Senior Researcher / Chief Researcher";
 export const department = "R&D Department";
 
 export const slides = [
-  { section: "Opening", title: reportTitle, hold: 7800, transition: 1700 },
-  { section: "1 · Basic Information", title: "My role and responsibilities", hold: 8000, transition: 1400 },
-  { section: "2 · Key Achievements in 2026", title: "Next-generation EM system", hold: 7000, transition: 1500 },
-  { section: "2 · Key Achievements in 2026", title: "Legacy system maintenance", hold: 7000, transition: 1400 },
-  { section: "2 · Key Achievements in 2026", title: "Evaluation and certification", hold: 8500, transition: 1500 },
-  { section: "3 · Challenges and Improvement Measures", title: "Challenges and solutions", hold: 8500, transition: 1500 },
-  { section: "3 · Challenges and Improvement Measures", title: "What remains before production", hold: 8000, transition: 1500 },
-  { section: "4 · 2027 Work Plan", title: "Full fleet transition", hold: 6500, transition: 1600 },
-  { section: "4 · 2027 Work Plan", title: "Test, then deploy", hold: 8500, transition: 1500 },
-  { section: "4 · 2027 Work Plan", title: "Expand reach and ownership", hold: 8500, transition: 1500 },
-  { section: "5 · Recommendations", title: "Shared direction and ownership", hold: 8500, transition: 1500 },
-  { section: "5 · Recommendations", title: "Collaboration and software strategy", hold: 8500, transition: 1600 },
-  { section: "Closing", title: "From development to delivery", hold: 10000, transition: 1500 },
+  { id: "cover", section: "Opening", title: reportTitle, hold: 7800, transition: 1700 },
+  { id: "em", section: "Product & UI architecture", title: "Electronic Monitoring System", hold: 9600, transition: 1700 },
+  { id: "role", section: "1 · Basic Information", title: "My role and responsibilities", hold: 8000, transition: 1400 },
+  { id: "development", section: "2 · Key Achievements in 2026", title: "Next-generation EM system", hold: 7000, transition: 1500 },
+  { id: "legacy", section: "2 · Key Achievements in 2026", title: "Legacy system maintenance", hold: 7000, transition: 1400 },
+  { id: "evaluation", section: "2 · Key Achievements in 2026", title: "Evaluation and certification", hold: 8500, transition: 1500 },
+  { id: "challenges", section: "3 · Challenges and Improvement Measures", title: "Challenges and solutions", hold: 8500, transition: 1500 },
+  { id: "readiness", section: "3 · Challenges and Improvement Measures", title: "What remains before production", hold: 8000, transition: 1500 },
+  { id: "fleet", section: "4 · 2027 Work Plan", title: "Full fleet transition", hold: 6500, transition: 1600 },
+  { id: "deployment", section: "4 · 2027 Work Plan", title: "Test, then deploy", hold: 8500, transition: 1500 },
+  { id: "growth", section: "4 · 2027 Work Plan", title: "Expand reach and ownership", hold: 8500, transition: 1500 },
+  { id: "vision", section: "5 · Recommendations", title: "Shared direction and ownership", hold: 8500, transition: 1500 },
+  { id: "strategy", section: "5 · Recommendations", title: "Collaboration and software strategy", hold: 8500, transition: 1600 },
+  { id: "closing", section: "Closing", title: "From development to delivery", hold: 10000, transition: 1500 },
 ] as const;
+
+export type SlideId = (typeof slides)[number]["id"];
 
 export const responsibilities = [
   "Primary responsibility for Electronic Monitoring (EM) system software development.",

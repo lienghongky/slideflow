@@ -146,6 +146,8 @@ export default function App() {
       <section
         className="slide"
         data-slide={index + 1}
+        data-scene={slide.id}
+        data-world-slide={slide.id === "em" ? undefined : index === 0 ? 1 : index}
         data-motion={run ? "cinematic" : "still"}
         data-editing={editing || undefined}
         aria-roledescription="slide"
@@ -153,7 +155,7 @@ export default function App() {
         style={{ "--transition": `${transition}ms`, "--lead": `${lead}ms` } as CSSProperties}
       >
         <div className="grid-overlay" aria-hidden="true" />
-        <SharedWorld index={index} duration={transition} run={run} />
+        <SharedWorld index={index} scene={slide.id} duration={transition} run={run} />
         {!cover && (
           <div className="slide-header">
             <Brand />

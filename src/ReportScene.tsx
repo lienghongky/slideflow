@@ -11,6 +11,7 @@ import {
   slides,
   workPlan,
 } from "./report";
+import type { SlideId } from "./report";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -25,6 +26,19 @@ function Opening() {
         <strong>{department}</strong>
         <span>{position}</span>
       </div>
+    </div>
+  );
+}
+
+function EmIntroduction() {
+  return (
+    <div className="em-intro-copy">
+      <p className="reveal" style={cue(1100)}>The onboard system brings vessel activity, video, and device status into one monitoring workflow.</p>
+      <dl className="reveal" style={cue(1800)}>
+        <div><dt>EMR</dt><dd>Record onboard video and vessel activity.</dd></div>
+        <div><dt>REM</dt><dd>Monitor device status remotely from shore.</dd></div>
+        <div><dt>EMP</dt><dd>Process and manage data for reporting.</dd></div>
+      </dl>
     </div>
   );
 }
@@ -207,24 +221,25 @@ function Closing() {
   );
 }
 
-const scenes = [
-  Opening,
-  BasicInformation,
-  () => <AchievementHero index={0} />,
-  () => <AchievementHero index={1} />,
-  PairedAchievements,
-  Challenges,
-  Outstanding,
-  FleetObjective,
-  () => <PlanCards start={0} />,
-  () => <PlanCards start={2} />,
-  () => <RecommendationCards start={0} />,
-  () => <RecommendationCards start={2} />,
-  Closing,
-];
+const scenes: Record<SlideId, () => React.ReactNode> = {
+  cover: Opening,
+  em: EmIntroduction,
+  role: BasicInformation,
+  development: () => <AchievementHero index={0} />,
+  legacy: () => <AchievementHero index={1} />,
+  evaluation: PairedAchievements,
+  challenges: Challenges,
+  readiness: Outstanding,
+  fleet: FleetObjective,
+  deployment: () => <PlanCards start={0} />,
+  growth: () => <PlanCards start={2} />,
+  vision: () => <RecommendationCards start={0} />,
+  strategy: () => <RecommendationCards start={2} />,
+  closing: Closing,
+};
 
 export default function ReportScene({ index, editing }: { index: number; editing: boolean }) {
-  const Scene = scenes[index];
+  const Scene = scenes[slides[index].id];
   const showTitle = index > 0 && index < slides.length - 1;
   return (
     <article className="slide-content" contentEditable={editing} suppressContentEditableWarning>

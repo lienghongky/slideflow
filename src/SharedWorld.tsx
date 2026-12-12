@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import { PlatformArt, vesselUrl } from "./DeckArt";
+import { vesselUrl } from "./DeckArt";
+import EmProduct from "./EmProduct";
 import YearCounter from "./YearCounter";
+import type { SlideId } from "./report";
 
 type Point = readonly [number, number];
 type Route = readonly Point[];
@@ -368,7 +370,7 @@ function Vessel({ index }: { index: number }) {
     <div
       className="shared-vessel"
       style={{
-        left: `${x}%`, top: `${y}%`, width: `${width}%`, opacity,
+        left: `${x}%`, top: `${y}%`, width: `${width}%`, opacity: index === 0 || index === 7 ? opacity : 0,
         "--pitch": `${pitch}deg`, "--yaw": `${yaw}deg`, "--roll": `${roll}deg`, "--depth": `${depth}cqw`,
       } as CSSProperties}
       data-object="!!Fishing-vessel"
@@ -541,22 +543,20 @@ function SharedPanels({ index }: { index: number }) {
   );
 }
 
-export default function SharedWorld({ index, duration, run }: { index: number; duration: number; run: number }) {
-  const [x, y] = vesselPositions[index];
+export default function SharedWorld({ index, scene, duration, run }: { index: number; scene: SlideId; duration: number; run: number }) {
+  const worldIndex = index > 0 ? index - 1 : 0;
+  const intro = scene === "em";
+  const [x, y] = intro ? [72, 51] : vesselPositions[worldIndex];
   return (
     <div className="shared-world" aria-hidden="true">
       <div className="stage-light" style={{ left: `${x}%`, top: `${Math.max(5, y - 35)}%` }} />
-      <Fleet index={index} />
-      <Signals index={index} duration={duration} />
-      <SharedNodes index={index} />
-      <SharedPanels index={index} />
-      <Vessel index={index} />
-      <YearCounter index={index} duration={duration} run={run} />
-      <div className="shared-platform" data-object="!!Software-platform">
-        <div className="platform-frame">
-          <PlatformArt expanded={index === 12} />
-        </div>
-      </div>
+      <Fleet index={worldIndex} />
+      <Signals index={worldIndex} duration={duration} />
+      <SharedNodes index={worldIndex} />
+      <SharedPanels index={worldIndex} />
+      <Vessel index={intro ? 1 : worldIndex} />
+      <YearCounter index={intro ? 1 : worldIndex} duration={duration} run={run} />
+      <EmProduct scene={scene} duration={duration} run={run} />
     </div>
   );
 }
