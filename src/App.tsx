@@ -8,8 +8,17 @@ import { slides } from "./report";
 const lastSlide = slides.length - 1;
 const pad = (value: number) => String(value).padStart(2, "0");
 
+type Frame = {
+  index: number;
+  run: number;
+  transition: number;
+  lead: number;
+  assemble: boolean;
+  departing?: { index: number; run: number };
+};
+
 export default function App() {
-  const [frame, setFrame] = useState({ index: 0, run: 0, transition: 0, lead: 0 });
+  const [frame, setFrame] = useState<Frame>({ index: 0, run: 0, transition: 0, lead: 0, assemble: false });
   const [menu, setMenu] = useState(false);
   const [editing, setEditing] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -32,6 +41,8 @@ export default function App() {
         run: previous.run + 1,
         transition: duration,
         lead: withAutoplay ? duration : Math.round(duration * 0.45),
+        assemble: next !== 0 && (previous.assemble || (previous.index === 0 && next === 1)),
+        departing: { index: previous.index, run: previous.run },
       };
     });
   }
@@ -52,6 +63,7 @@ export default function App() {
         run: previous.run + 1,
         transition: 0,
         lead: 0,
+        assemble: previous.index !== lastSlide && previous.assemble,
       }));
       setPlaying(true);
     }
@@ -155,7 +167,7 @@ export default function App() {
         style={{ "--transition": `${transition}ms`, "--lead": `${lead}ms` } as CSSProperties}
       >
         <div className="grid-overlay" aria-hidden="true" />
-        <SharedWorld index={index} scene={slide.id} duration={transition} run={run} />
+        <SharedWorld index={index} scene={slide.id} duration={transition} run={run} assemble={frame.assemble} />
         {!cover && (
           <div className="slide-header">
             <Brand />
@@ -167,6 +179,9 @@ export default function App() {
           </div>
         )}
         <ReportScene index={index} editing={editing} key={run} />
+        {frame.departing && (
+          <ReportScene index={frame.departing.index} editing={false} departing key={frame.departing.run} />
+        )}
         {!cover && (
           <footer className="slide-footer">
             <span>SUNCOM / R&amp;D Department</span>

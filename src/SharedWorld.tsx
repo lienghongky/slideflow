@@ -543,7 +543,7 @@ function SharedPanels({ index }: { index: number }) {
   );
 }
 
-export default function SharedWorld({ index, scene, duration, run }: { index: number; scene: SlideId; duration: number; run: number }) {
+export default function SharedWorld({ index, scene, duration, run, assemble }: { index: number; scene: SlideId; duration: number; run: number; assemble: boolean }) {
   const worldIndex = index > 0 ? index - 1 : 0;
   const intro = scene === "em";
   const [x, y] = intro ? [72, 51] : vesselPositions[worldIndex];
@@ -556,7 +556,7 @@ export default function SharedWorld({ index, scene, duration, run }: { index: nu
       <SharedPanels index={worldIndex} />
       <Vessel index={intro ? 1 : worldIndex} />
       <YearCounter index={intro ? 1 : worldIndex} duration={duration} run={run} />
-      <EmProduct scene={scene} run={run} />
+      <EmProduct scene={scene} assemble={assemble} />
     </div>
   );
 }

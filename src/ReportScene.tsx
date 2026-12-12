@@ -238,11 +238,19 @@ const scenes: Record<SlideId, () => React.ReactNode> = {
   closing: Closing,
 };
 
-export default function ReportScene({ index, editing }: { index: number; editing: boolean }) {
+export default function ReportScene({ index, editing, departing = false }: { index: number; editing: boolean; departing?: boolean }) {
   const Scene = scenes[slides[index].id];
   const showTitle = index > 0 && index < slides.length - 1;
   return (
-    <article className="slide-content" contentEditable={editing} suppressContentEditableWarning>
+    <article
+      className="slide-content"
+      data-full-scene={!showTitle || undefined}
+      data-departing={departing || undefined}
+      aria-hidden={departing || undefined}
+      inert={departing || undefined}
+      contentEditable={editing}
+      suppressContentEditableWarning
+    >
       {showTitle && (
         <header className="title-block r-title-block">
           <span className="technical reveal" style={cue(300)}>{slides[index].section}</span>

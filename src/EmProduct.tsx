@@ -2,58 +2,85 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import type { SlideId } from "./report";
 
-type Pose = readonly [x: number, y: number, scale: number, pitch: number, yaw: number, lift: number, opacity?: number];
+type Pose = readonly [x: number, y: number, scale: number, pitch: number, yaw: number, chassis: number, screen: number, spread: number, focus?: string];
 
 const poses: Record<SlideId, Pose> = {
-  cover: [74, 55, 0.26, 3, -6, 0, 0],
-  em: [67, 54, 1, 0, 0, 0],
-  role: [89, 18, 0.30, 5, -11, 5],
-  development: [77, 53, 0.64, 3, 8, 13],
-  legacy: [77, 55, 0.62, -4, -12, -12],
-  evaluation: [89, 18, 0.30, 5, 10, 14],
-  challenges: [89, 18, 0.29, -5, -12, -7],
-  readiness: [89, 18, 0.30, 3, 8, 5],
-  fleet: [89, 18, 0.32, -5, -10, 1],
-  deployment: [89, 18, 0.30, 5, 8, 8],
-  growth: [89, 18, 0.30, -4, -12, 10],
-  vision: [89, 18, 0.30, 4, 9, -5],
-  strategy: [89, 18, 0.31, -5, -9, 14],
-  closing: [77, 46, 0.60, 2, 6, 17],
+  cover: [75, 57, 0.50, 3, -6, 0, 0, -22],
+  em: [68, 54, 0.95, 0, 0, 0, 0, 0],
+  role: [89, 18, 0.31, 5, -8, 0, 0, -11, "vessel-id"],
+  development: [77, 55, 0.65, 3, 7, 19, 52, 24],
+  legacy: [77, 54, 0.66, -4, -9, 0, 0, -14],
+  evaluation: [89, 18, 0.30, 5, 9, 5, 20, 15, "camera-02"],
+  challenges: [89, 19, 0.30, -4, -8, 12, 27, 8, "recording"],
+  readiness: [89, 19, 0.30, 3, 7, 0, 2, 12, "storage"],
+  fleet: [89, 19, 0.33, -4, -8, 0, 0, -10, "navigation"],
+  deployment: [89, 19, 0.31, 5, 7, 12, 28, 8, "camera-01"],
+  growth: [89, 19, 0.31, -4, -9, 4, 20, 15, "camera-03"],
+  vision: [89, 19, 0.31, 4, 9, 0, 0, -10, "vessel-id"],
+  strategy: [89, 19, 0.31, -5, -8, 9, 48, 17],
+  closing: [77, 46, 0.63, 2, 5, 0, 0, -18],
 };
 
-const asset = (name: string) => `${import.meta.env.BASE_URL}em-layers/${name}`;
+const asset = (id: string) => `${import.meta.env.BASE_URL}em-pieces/${id}.webp`;
+
+// These bounds register the cropped images in the same composition as the supplied artwork.
+const imageBounds = {
+  base: { left: 17.6, top: 158.8, width: 765.6 },
+  enclosure: { left: 71.6, top: 74, width: 657.6 },
+  assembled: { left: 17.6, top: 74, width: 765.6 },
+};
 
 const cards = [
-  { id: "navigation", image: "navigation.svg", x: 115, y: 212, width: 122, depth: 54, tilt: -22, lift: 0.72, accent: "#6dd7eb" },
-  { id: "telemetry", image: "telemetry.svg", x: 260, y: 155, width: 230, depth: 66, tilt: -22, lift: 1.04, accent: "#b0adff" },
-  { id: "camera-01", image: "camera-01.webp", x: 494, y: 83, width: 96, depth: 90, tilt: -22, lift: 1.45, accent: "#75dfd5" },
-  { id: "camera-02", image: "camera-02.webp", x: 583, y: 110, width: 96, depth: 84, tilt: -22, lift: 1.26, accent: "#edc078" },
-  { id: "recording", image: "recording.svg", x: 665, y: 153, width: 111, depth: 73, tilt: -22, lift: 1.02, accent: "#f79c9b" },
+  { id: "vessel-id", x: 101, y: 173, width: 156, depth: 37, fan: -1 },
+  { id: "navigation", x: 126, y: 243, width: 148, depth: 53, fan: -0.85 },
+  { id: "storage", x: 157, y: 313, width: 144, depth: 61, fan: -0.58 },
+  { id: "recording", x: 356, y: 41, width: 149, depth: 90, fan: -0.2 },
+  { id: "camera-01", x: 424, y: 94, width: 139, depth: 83, fan: 0.2 },
+  { id: "camera-02", x: 484, y: 130, width: 140, depth: 75, fan: 0.48 },
+  { id: "camera-03", x: 544, y: 169, width: 141, depth: 68, fan: 0.68 },
+  { id: "camera-04", x: 608, y: 205, width: 142, depth: 62, fan: 0.85 },
+  { id: "camera-05", x: 670, y: 243, width: 143, depth: 57, fan: 1 },
 ] as const;
 
-type Point = readonly [x: number, y: number];
+type Point = readonly [number, number];
+type Quad = readonly [Point, Point, Point, Point];
 
-// Map the flat dashboard image onto the four corners of the enclosure's glass.
-function projectDashboard([a, b, c, d]: readonly [Point, Point, Point, Point], width: number, height: number) {
+function quadMatrix([a, b, c, d]: Quad) {
   const bx = b[0] - c[0], by = b[1] - c[1];
   const dx = d[0] - c[0], dy = d[1] - c[1];
   const ex = a[0] - b[0] + c[0] - d[0], ey = a[1] - b[1] + c[1] - d[1];
   const area = bx * dy - dx * by;
   const u = (ex * dy - dx * ey) / area;
   const v = (bx * ey - ex * by) / area;
-  return `matrix3d(${[
-    (b[0] * (1 + u) - a[0]) / width, (b[1] * (1 + u) - a[1]) / width, 0, u / width,
-    (d[0] * (1 + v) - a[0]) / height, (d[1] * (1 + v) - a[1]) / height, 0, v / height,
-    0, 0, 1, 0, a[0], a[1], 0, 1,
-  ].join(",")})`;
+  return [
+    b[0] * (1 + u) - a[0], d[0] * (1 + v) - a[0], a[0],
+    b[1] * (1 + u) - a[1], d[1] * (1 + v) - a[1], a[1],
+    u, v, 1,
+  ];
 }
 
-const projection = projectDashboard([[202, 255], [501, 154], [674, 235], [377, 345]], 480, 291);
+function fitLid(source: Quad, target: Quad) {
+  const [a, b, c, d, e, f, g, h, i] = quadMatrix(source);
+  const inverse = [e*i-f*h, c*h-b*i, b*f-c*e, f*g-d*i, a*i-c*g, c*d-a*f, d*h-e*g, b*g-a*h, a*e-b*d];
+  const destination = quadMatrix(target);
+  const m = destination.map((_, index) => {
+    const row = Math.floor(index / 3) * 3;
+    const column = index % 3;
+    return destination[row] * inverse[column] + destination[row+1] * inverse[column+3] + destination[row+2] * inverse[column+6];
+  });
+  const n = m.map(value => value / m[8]);
+  return `matrix3d(${[n[0], n[3], 0, n[6], n[1], n[4], 0, n[7], 0, 0, 1, 0, n[2], n[5], 0, 1].join(",")})`;
+}
 
-export default function EmProduct({ scene, run }: { scene: SlideId; run: number }) {
+const lidProjection = fitLid(
+  [[1.2, 233.2], [524, 2.8], [944.4, 206.8], [421.2, 465.6]],
+  [[73, 230], [438, 76], [727, 213], [362, 384]],
+);
+
+export default function EmProduct({ scene, assemble }: { scene: SlideId; assemble: boolean }) {
   const product = useRef<HTMLDivElement>(null);
   const tracking = useRef<HTMLDivElement>(null);
-  const [x, y, scale, pitch, yaw, lift, opacity = 1] = poses[scene];
+  const [x, y, scale, pitch, yaw, chassis, screen, spread, focus] = poses[scene];
 
   useLayoutEffect(() => {
     const element = product.current;
@@ -65,15 +92,6 @@ export default function EmProduct({ scene, run }: { scene: SlideId; run: number 
     resize.observe(slide);
     return () => resize.disconnect();
   }, []);
-
-  useLayoutEffect(() => {
-    if (scene !== "em") return;
-    for (const animation of product.current?.getAnimations({ subtree: true }) ?? []) {
-      if (animation instanceof CSSAnimation && animation.animationName.startsWith("em-reveal-")) {
-        animation.currentTime = 0;
-      }
-    }
-  }, [scene, run]);
 
   useEffect(() => {
     const element = tracking.current;
@@ -91,8 +109,8 @@ export default function EmProduct({ scene, run }: { scene: SlideId; run: number 
       const bounds = slide.getBoundingClientRect();
       const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
       const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-      element.style.setProperty("--em-pointer-pitch", `${vertical * -10}deg`);
-      element.style.setProperty("--em-pointer-yaw", `${horizontal * 15}deg`);
+      element.style.setProperty("--em-pointer-pitch", `${vertical * -9}deg`);
+      element.style.setProperty("--em-pointer-yaw", `${horizontal * 13}deg`);
     }
 
     slide.addEventListener("pointermove", follow, { passive: true });
@@ -111,46 +129,54 @@ export default function EmProduct({ scene, run }: { scene: SlideId; run: number 
       ref={product}
       aria-hidden="true"
       className="em-product"
+      data-assemble={assemble || undefined}
+      data-docked={scene === "legacy" || scene === "closing" || undefined}
       style={{
-        "--em-x": `${x}cqw`,
-        "--em-y": `${y * 0.5625}cqw`,
-        "--em-scale": scale,
-        "--em-pitch": `${pitch}deg`,
-        "--em-yaw": `${yaw}deg`,
-        "--em-lift": lift,
-        opacity,
+        "--em-x": `${x}cqw`, "--em-y": `${y * 0.5625}cqw`, "--em-scale": scale,
+        "--em-pitch": `${pitch}deg`, "--em-yaw": `${yaw}deg`,
+        "--em-chassis-rise": chassis, "--em-display-rise": screen,
+        opacity: scene === "cover" ? 0 : 1,
       } as CSSProperties}
     >
       <div className="em-product-orbit">
         <div className="em-product-tracking" ref={tracking}>
-          <img className="em-plinth" data-layer="plinth" src={asset("plinth.svg")} alt="" draggable="false" />
-          <div className="em-enclosure" data-layer="enclosure">
-            <img src={asset("enclosure.webp")} alt="" draggable="false" />
+          <div className="em-part em-base" data-layer="base">
+            <img src={asset("base")} style={imageBounds.base} alt="" draggable="false" />
           </div>
-          <div className="em-display" data-layer="dashboard">
-            <div className="em-display-plane" style={{ transform: projection }}>
-              <img src={asset("dashboard.webp")} alt="" draggable="false" />
+          <div className="em-part em-enclosure" data-layer="enclosure">
+            <img src={asset("enclosure")} style={imageBounds.enclosure} alt="" draggable="false" />
+          </div>
+          <div className="em-part em-display" data-layer="dashboard">
+            <div className="em-display-plane" style={{ transform: lidProjection }}>
+              <img src={asset("display")} alt="" draggable="false" />
             </div>
           </div>
-          {cards.map((card, index) => (
-            <div
-              key={card.id}
-              data-layer={card.id}
-              className="em-interface"
-              style={{
-                "--card-x": `${card.x}px`, "--card-y": `${card.y}px`, "--card-z": `${card.depth}px`,
-                "--card-width": `${card.width}px`, "--card-tilt": `${card.tilt}deg`,
-                "--card-lift": card.lift, "--card-accent": card.accent,
-                "--card-delay": `${1850 + 125 * index}ms`,
-              } as CSSProperties}
-            >
-              <img className="em-interface-image" src={asset(card.image)} alt="" draggable="false" />
-            </div>
-          ))}
+          <div className="em-assembled" data-layer="assembled">
+            <img src={asset("assembled")} style={imageBounds.assembled} alt="" draggable="false" />
+          </div>
+          {cards.map((card, index) => {
+            const selected = card.id === focus;
+            return (
+              <div
+                key={card.id}
+                data-layer={card.id}
+                className="em-interface"
+                style={{
+                  "--card-x": `${card.x + spread * card.fan}px`,
+                  "--card-y": `${card.y - spread * (1 + Math.abs(card.fan) * 0.45) - (selected ? 25 : 0)}px`,
+                  "--card-z": `${card.depth + spread * 0.42 + (selected ? 31 : 0)}px`,
+                  "--card-width": `${card.width}px`, "--card-scale": selected ? 1.16 : 1,
+                  "--card-delay": `${1520 + 100 * index}ms`,
+                } as CSSProperties}
+              >
+                <img className="em-interface-image" src={asset(card.id)} alt="" draggable="false" />
+              </div>
+            );
+          })}
           <svg className="em-blueprint" viewBox="0 0 900 610" fill="none">
-            <path className="em-blueprint-signal" pathLength="1" d="M30 468H128l64-27h90l67-27" />
-            <path className="em-blueprint-line" pathLength="1" d="m122 255 397-130 244 114-387 155Zm0 0v102l254 145 387-154V239M376 394v108" />
-            <path className="em-blueprint-line em-blueprint-display" pathLength="1" d="m202 255 299-101 173 81-297 110Z" />
+            <path className="em-blueprint-signal" pathLength="1" d="M0 447h108l76-32h94l58-29" />
+            <path className="em-blueprint-line" pathLength="1" d="M73 230 438 76 727 213 362 384Zm0 0v109l289 160 365-157V213M362 384v115" />
+            <path className="em-blueprint-line em-blueprint-display" pathLength="1" d="m133 235 305-128 180 80-310 143Z" />
           </svg>
         </div>
       </div>
