@@ -319,40 +319,114 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 67cqw;
+  width: 900px;
+  height: 610px;
+  perspective: 1550px;
   transform: translate3d(var(--em-x), var(--em-y), 0) translate(-50%, -50%)
-    rotate(var(--em-tilt)) scale(var(--em-scale));
+    scale(calc(var(--em-scale) * var(--em-fit, 0)));
   transition:
     transform var(--transition) var(--ease-morph),
     opacity min(var(--transition), 600ms) ease-out;
 }
-.em-product-art {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  font-family: var(--mono);
+.em-product-orbit,
+.em-product-tracking {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
 }
-.em-art-cards {
-  transform: translateY(var(--em-lift));
+.em-product-orbit {
+  transform: rotateX(var(--em-pitch)) rotateY(var(--em-yaw));
   transition: transform var(--transition) var(--ease-morph);
 }
-.em-art-signal {
-  opacity: 0.6;
+.em-product-tracking {
+  transform: rotateX(var(--em-pointer-pitch, 0deg)) rotateY(var(--em-pointer-yaw, 0deg));
+  transition: transform 320ms var(--ease-out);
 }
-[data-scene="em"] .em-art-signal {
-  animation: em-reveal-stroke 720ms 100ms var(--ease-out) both;
+.em-product img {
+  display: block;
+  width: 100%;
 }
-[data-scene="em"] .em-art-line {
-  animation: em-reveal-stroke 1150ms 580ms var(--ease-morph) both;
+.em-plinth {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-21px);
 }
-[data-scene="em"] .em-screen-line {
-  animation-delay: 900ms;
+.em-enclosure {
+  position: absolute;
+  left: 88px;
+  top: 111px;
+  width: 718px;
+  transform: translateZ(0);
 }
-[data-scene="em"] .em-art-fill {
-  animation: em-reveal-fill 950ms 1460ms ease-out both;
+.em-enclosure img {
+  filter: drop-shadow(0 14px 13px #040f18a6);
 }
-[data-scene="em"] .em-art-float {
-  animation: em-reveal-cards 920ms 1840ms var(--ease-out) both;
+.em-display {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(4px);
+  transform-style: preserve-3d;
+}
+.em-display-plane {
+  position: absolute;
+  width: 480px;
+  height: 291px;
+  transform-origin: top left;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px #96c8df85, 0 7px 20px #07121cac;
+}
+.em-display-plane img {
+  height: 100%;
+  border-radius: inherit;
+}
+.em-interface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-width);
+  transform: translate3d(var(--card-x), calc(var(--card-y) - var(--em-lift) * var(--card-lift) * 1px), calc(var(--card-z) + var(--em-lift) * var(--card-lift) * 1px))
+    rotateZ(var(--card-tilt)) skewX(30deg) scaleY(0.72);
+  transition: transform var(--transition) var(--ease-morph);
+}
+.em-interface-image {
+  border-radius: 7px;
+  border: 1px solid var(--card-accent);
+  box-shadow: 0 4px 0 #0b1a2bd6, 0 7px 12px #060d18c4, 0 0 12px color-mix(in srgb, var(--card-accent) 29%, transparent);
+}
+.em-blueprint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform: translateZ(12px);
+  stroke: #9fe7fb;
+  stroke-width: 1.35px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+[data-scene="em"] .em-blueprint {
+  animation: em-reveal-trace 900ms 1260ms ease-out both;
+}
+[data-scene="em"] .em-blueprint-signal {
+  animation: em-reveal-stroke 680ms 90ms var(--ease-out) both;
+}
+[data-scene="em"] .em-blueprint-line {
+  animation: em-reveal-stroke 970ms 480ms var(--ease-morph) both;
+}
+[data-scene="em"] .em-blueprint-display {
+  animation-delay: 830ms;
+}
+[data-scene="em"] .em-plinth {
+  animation: em-reveal-fill 700ms 1150ms ease-out both;
+}
+[data-scene="em"] .em-enclosure img {
+  animation: em-reveal-fill 800ms 1230ms ease-out both;
+}
+[data-scene="em"] .em-display-plane {
+  animation: em-reveal-fill 650ms 1610ms ease-out both;
+}
+[data-scene="em"] .em-interface-image {
+  animation: em-reveal-cards 700ms var(--card-delay) var(--ease-out) both;
 }
 @keyframes em-reveal-stroke {
   from { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -362,8 +436,12 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes em-reveal-trace {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 @keyframes em-reveal-cards {
-  from { opacity: 0; transform: translateY(22px); }
+  from { opacity: 0; transform: translateY(23px) scale(0.95); }
   to { opacity: 1; transform: translateY(0); }
 }
 [data-scene="em"] .signals,
